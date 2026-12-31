@@ -15,7 +15,7 @@
 #===============================================================================
 readonly current_dir=$(dirname $(readlink -f "${0}"))		# Current install directory
 readonly install_dir="/opt/lss-agent/"						# Destination install directory
-readonly conf_dir="/opt/lss-agent/conf/" 					# Conf directory
+readonly conf_dir="${install_dir}/conf/" 					# Conf directory
 
 #=== FUNCTION ==================================================================
 #        NAME: check_root
@@ -80,7 +80,7 @@ systemctl status lss-agent.service
 # CONFIG FILES
 echo; 
 echo -e "\e[1mCreating config files: ${conf_dir}\e[0m"
-if [ -f "${conf_dir}/lss-agent.conf}" ]; then
+if [ -f "${conf_dir}/lss-agent.conf" ]; then
 	echo -e " * Config file found: \e[1m${conf_dir}lss-agent.conf\e[0m"
 else
 	echo -e " * Config file not found. Creating custom config file: \e[1m${conf_dir}lss-agent.conf\e[0m"

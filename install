@@ -47,9 +47,11 @@ fi
 
 # SET PERMISSIONS
 echo -e "\e[1mSetting permissions to: ${install_dir}\e[0m"
-chmod -R 750 "${install_dir}"
+find "${install_dir}" -name '.git' -prune -o -type d -exec chmod 750 {} +
+find "${install_dir}" -name '.git' -prune -o -type f -exec chmod 640 {} +
 chmod 600 "${conf_dir}/"*.pk
 chown -R root:root "${install_dir}"
+chmod ug+x "${install_dir}/lss-agent" "${install_dir}/install" "${install_dir}/uninstall"
 
 # CREATING SERVICE
 echo

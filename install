@@ -40,7 +40,7 @@ if [ "$current_dir" != $(readlink -f "$install_dir") ]; then
 	rm -rf "$install_dir"
 	cp -r "$current_dir" "$install_dir"
 else
-	echo " Labadmin installation directory match install dir"
+	echo " * Labadmin installation directory match install dir: using it"
 fi
 
 # SET PERMISSIONS
@@ -85,13 +85,13 @@ if [ -f "${conf_dir}/lss-agent.conf}" ]; then
 else
 	echo -e " * Config file not found. Creating custom config file: \e[1m${conf_dir}lss-agent.conf\e[0m"
 	cp "${install_dir}/templates/lss-agent.conf" "${install_dir}/conf"
-	echo -e " * \e[31mEdit \e[1m${conf_dir}lss-agent.conf\e[0m\e[31m file and set variables to set SSH LSS configuration\e[0m"
+	echo -e " * \e[1m\e[31mEdit ${conf_dir}lss-agent.conf file and set variables to set SSH LSS configuration\e[0m"
 fi
 
 if ls "${conf_dir}/"*.pk &>/dev/null; then
 	echo -e " * SSH keys found: \e[1m${conf_dir}/*.pk\e[0m"
 else
 	echo -e " * SSH keys NOT found"
-	echo -e " * \e[1m\e[31mCopy LSS SSH private key to: ${conf_dir}/id_lss-agent.pk\e[0m"
+	echo -e " * \e[1m\e[31mCopy LSS SSH private key to: ${conf_dir}id_lss-agent.pk\e[0m"
 fi
-
+echo

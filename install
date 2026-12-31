@@ -35,27 +35,26 @@ function check_root() {
 check_root
 
 # COPY REPOSITORY
-echo
 echo -e "\e[1mCreating directory: "$install_dir"\e[0m"
 if [ "$current_dir" != $(readlink -f "$install_dir") ]; then
 	rm -rf "$install_dir"
 	cp -r "$current_dir" "$install_dir"
 else
-	echo "  Labadmin installation directory match install dir"
+	echo " Labadmin installation directory match install dir"
 fi
 
-
 # SET PERMISSIONS
+echo
 echo -e "\e[1mSetting permissions to: ${install_dir}\e[0m"
 find "${install_dir}" -name '.git' -prune -o -type d -exec chmod 750 {} +
 find "${install_dir}" -name '.git' -prune -o -type f -exec chmod 640 {} +
-chmod 600 "${conf_dir}/"*.pk
+chmod 600 "${conf_dir}/"*.pk 2>/dev/null
 chown -R root:root "${install_dir}"
 chmod ug+x "${install_dir}/lss-agent" "${install_dir}/install" "${install_dir}/uninstall"
 
 # CREATING SERVICE
 echo
-echo -e "\e[1mCreating systemd service lss-agent (/etc/systemd/system/lss-agent.service)\e[0m"
+echo -e "\e[1mCreating systemd service: lss-agent (/etc/systemd/system/lss-agent.service)\e[0m"
 echo '[Unit]
 Description=Labadmin Script Server Agent
 After=network.target
@@ -72,7 +71,7 @@ WantedBy=multi-user.target' > /etc/systemd/system/lss-agent.service
 cat /etc/systemd/system/lss-agent.service
 
 echo
-echo -e "\e[1mEnabling service\e[0m"
+echo -e "\e[1mEnabling service: lss-agent\e[0m"
 systemctl daemon-reload
 systemctl enable lss-agent.service
 systemctl start lss-agent.service
@@ -82,17 +81,17 @@ systemctl status lss-agent.service
 echo; 
 echo -e "\e[1mCreating config files: ${conf_dir}\e[0m"
 if [ -f "${conf_dir}/lss-agent.conf}" ]; then
-	echo -e "  * Config file found: \e[1m${conf_dir}lss-agent.conf\e[0m"
+	echo -e " * Config file found: \e[1m${conf_dir}lss-agent.conf\e[0m"
 else
-	echo -e "  * Creating new config file: \e[1m${conf_dir}lss-agent.conf\e[0m"
+	echo -e " * Config file not found. Creating custom config file: \e[1m${conf_dir}lss-agent.conf\e[0m"
 	cp "${install_dir}/templates/lss-agent.conf" "${install_dir}/conf"
-	echo -e "  * Edit \e[1m${conf_dir}lss-agent.conf\e[0m file and set variables to set SSH LSS configuration"
+	echo -e " * \e[31mEdit \e[1m${conf_dir}lss-agent.conf\e[0m\e[31m file and set variables to set SSH LSS configuration\e[0m"
 fi
 
 if ls "${conf_dir}/"*.pk &>/dev/null; then
-	echo -e "  * SSH keys found: \e[1m${conf_dir}/*.pk\e[0m"
+	echo -e " * SSH keys found: \e[1m${conf_dir}/*.pk\e[0m"
 else
-	echo -e "  * \e[1m\e[31mSSH keys NOT found\e[0m"
-	echo -e "  * Copy LSS SSH private key to: ${conf_dir}/id_lss-agent.pk"
+	echo -e " * SSH keys NOT found"
+	echo -e " * \e[1m\e[31mCopy LSS SSH private key to: ${conf_dir}/id_lss-agent.pk\e[0m"
 fi
 

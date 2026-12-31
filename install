@@ -13,8 +13,9 @@
 #===============================================================================
 #  GLOBAL VARIABLES
 #===============================================================================
-readonly repo_dest="/opt/lss-agent/"					# Destination repository directory
-readonly install_dest="${repo_dest}/linux/"				# Destination install directory
+readonly current_dir=$(dirname $(readlink -f "${0}"))
+readonly dir_install="/opt/lss-agent/"				# Destination install directory
+
 
 #=== FUNCTION ==================================================================
 #        NAME: check_root
@@ -35,14 +36,20 @@ check_root
 
 # COPY REPOSITORY
 echo
-echo -e "\e[1mCloning repository to "$repo_dest"\e[0m"
-git clone "https://github.com/leomarcov/labadmin-script_server_agent" "$repo_dest" || exit 1
+echo -e "Creating directory: \e[1m"$dir_install"\e[0m"
+if [ "$current_dir" != $(readlink -f "$dir_install") ]; then
+	rm -rf "$dir_install"
+	cp -r "$current_dir" "$dir_install"
+else
+	echo "  Labadmin installation directory match install dir"
+fi
+
 
 # SET PERMISSIONS
 echo -e "\e[1mSetting permissions\e[0m"
-chmod -R 750 "$repo_dest"
-chmod 600 "${install_dest}"/*.pk
-chown -R root:root "$repo_dest"
+chmod -R 750 "$dir_install"
+chmod 600 "${dir_install}/conf/"*.pk
+chown -R root:root "$dir_install"
 
 # CREATING SERVICE
 echo
@@ -53,7 +60,7 @@ After=network.target
  
 [Service]
 Type=simple
-ExecStart=bash '"${install_dest}/lss-agent"'
+ExecStart=bash '"${dir_install}/lss-agent"'
 Restart=on-failure
 StandardOutput=journal
 StandardError=jorunal

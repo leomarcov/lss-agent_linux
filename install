@@ -97,12 +97,12 @@ else
 	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: Copy LSS server SSH private key to: \e[1m${conf_dir}/id_lss-agent.pk\e[0m"
 	ce=1
 fi
-echo
 
 # START SERVICE
 echo
-echo -e "\e[1mStarting service: lss-agent\e[0m"
 if [ "$ce" -eq 0 ]; then
+	echo -e "\e[1mStarting service: lss-agent\e[0m"
 	systemctl start lss-agent.service
 	systemctl status lss-agent.service
+	echo
 fi

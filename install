@@ -116,7 +116,7 @@ if ls "${conf_dir}/"*.pk &>/dev/null; then
 	echo -e " * \e[1m\e[32mLSS SSH private key found\e[0m: ${conf_dir}/*.pk"
 else
 	echo -e " * \e[1m\e[31mLSS SSH private key NOT found!\e[0m"
-	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: Copy LSS server SSH private key to: \e[1m${conf_dir}/id_lss-agent.pk\e[0m"
+	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: Copy LSS server SSH private key to: \e[1m${conf_dir}/id_lss-agent.pk\e[0m and set \e[1m600\e[0m permissions"
 	ce=1
 fi
 

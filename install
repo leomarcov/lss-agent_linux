@@ -72,6 +72,7 @@ cat /etc/systemd/system/lss-agent.service
 
 echo
 echo -e "\e[1mEnabling service: lss-agent\e[0m"
+systemctl stop lss-agent.service &>/dev/null
 systemctl daemon-reload
 systemctl enable lss-agent.service
 

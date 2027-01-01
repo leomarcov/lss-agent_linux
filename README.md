@@ -5,7 +5,7 @@ Host agent service to connect to [Labadmin Script Server](https://github.com/leo
 # Install
 ```bash
 # Clone project:
-git clone https://github.com/leomarcov/lss-agent_linux /opt/lss-agent
+git clone --depth 1 https://github.com/leomarcov/lss-agent_linux /opt/lss-agent
 
 # Copy your LSS SSH private key to: /opt/lss-agent/conf/id_lss-agent.pk
 

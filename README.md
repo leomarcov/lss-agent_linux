@@ -14,7 +14,6 @@ bash /opt/lss-agent/install
 
 # Edit LSS config:
 vi /opt/lss-agent/conf/lss-agent.conf
- 
  ```
 # Uninstall
 ```bash

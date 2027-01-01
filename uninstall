@@ -43,7 +43,8 @@ systemctl reset-failed
 # REMOVE SSH PUBLIC KEY
 echo -e "\e[1mRemoving SSH public key: /root/.ssh/known_hosts\e[0m"
 source "${install_dir}/conf/lss-agent.conf"
-ssh-keygen -R "$sshaddress"
+ssh-keygen -R "[${sshaddress}]:${sshport}"
+rm ~/.ssh/known_hosts.old
 
 # REMOVE REPOSITORY
 echo -e "\e[1mRemoving directory: "$install_dir"\e[0m"

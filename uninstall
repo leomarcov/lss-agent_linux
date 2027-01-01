@@ -6,14 +6,14 @@
 #
 #       AUTHOR: Leonardo Marco (labadmin@leonardomarco.com)
 #      LICENSE: GNU General Public License v3.0
-#      VERSION: 2024.10
+#      VERSION: 2027.01.01
 #      CREATED: 2024.10.31
 #=================================================================================== 
 
 #===============================================================================
 #  GLOBAL VARIABLES
 #===============================================================================
-readonly install_dest="/opt/lss-agent/"				# Destination install directory
+readonly install_dir="/opt/lss-agent/"				# Destination install directory
 
 
 #=== FUNCTION ==================================================================
@@ -33,7 +33,7 @@ function check_root() {
 check_root
 
 # REMOVE SERVICE
-echo -e "\e[1mRemoving service lss-agent\e[0m"
+echo -e "\e[1mRemoving service: lss-agent\e[0m"
 systemctl stop lss-agent.service
 systemctl disable lss-agent.service
 rm /etc/systemd/system/lss-agent.service
@@ -41,5 +41,5 @@ systemctl daemon-reload
 systemctl reset-failed
 
 # REMOVE REPOSITORY
-echo -e "\e[1mRemoving repository to "$install_dest"\e[0m"
-rm -rf "$install_dest"
+echo -e "\e[1mRemoving directory: "$install_dir"\e[0m"
+rm -rf "$install_dir"

@@ -78,7 +78,7 @@ function call_script_server() {
 	printf -v remote_cmd '%q ' bash "$sshcmd" -h $(hostname) -M "$mac" -r "$repository" "${args[@]}"
 
 	# SSH exec
-	ssh 2>&1 -n -T -i "$sshprivatekey_path" "${sshuser}@${sshaddress}" -p "$sshport" "$remote_cmd"
+	ssh 2>&1  -o HostKeyAlgorithms=ssh-ed25519 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o BatchMode=yes -n -T -i "$sshprivatekey_path" "${sshuser}@${sshaddress}" -p "$sshport" "$remote_cmd"
 
 	return $?
 }

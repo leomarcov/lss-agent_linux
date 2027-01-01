@@ -94,7 +94,7 @@ fi
 if [ "$ce" -eq 0 ]; then
 	source "${conf_dir}/lss-agent.conf"
 	mkdir -p -m 700 ~/.ssh
-	ssh-keygen -F "$sshaddress" >/dev/null 2>&1 || ssh-keyscan -H -t ed25519 -p "$sshport" "$sshaddress" >> ~/.ssh/known_hosts 2>/dev/null
+	ssh-keygen -F "[${sshaddress}]:${sshport}" >/dev/null 2>&1 || ssh-keyscan -H -t ed25519 -p "$sshport" "$sshaddress" >> ~/.ssh/known_hosts 2>/dev/null
 else
 	false
 fi

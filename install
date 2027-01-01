@@ -94,7 +94,7 @@ fi
 if [ "$ce" -eq 0 ]; then
 	source "${conf_dir}/lss-agent.conf"
 	mkdir -p -m 700 ~/.ssh
-	ssh-keygen -F "$sshaddress" >/dev/null 2>&1 || ssh-keyscan -H -t ed25519 "$sshaddress" >> ~/.ssh/known_hosts
+	ssh-keygen -F "$sshaddress" >/dev/null 2>&1 || ssh-keyscan -H -t ed25519 -p "$sshport" "$sshaddress" >> ~/.ssh/known_hosts 2>/dev/null
 else
 	false
 fi
@@ -102,7 +102,7 @@ if [ $? -eq 0 ]; then
 	echo -e " * \e[1m\e[32mLSS SSH Server public key added to\e[0m:" ~/.ssh/known_hosts
 else
 	echo -e " * \e[1m\e[31mLSS SSH Server public key NOT added to: \e[0m" ~/.ssh/known_hosts
-	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: when LSS is accessible exec \e[1mssh-keyscan -H -t ed25519 <LSS-IP> >> ~/.ssh/known_hosts\e[0m"
+	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: when LSS is accessible exec \e[1mssh-keyscan -H -t ed25519 -p <LSS-PORT> <LSS-IP> >> ~/.ssh/known_hosts\e[0m"
 	echo
 	ce=1
 fi

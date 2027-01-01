@@ -99,9 +99,9 @@ else
 	false
 fi
 if [ $? -eq 0 ]; then
-	echo -e " * \e[1m\e[32mLSS SSH Server public key added to\e[0m:" ~/.ssh/known_hosts
+	echo -e " * \e[1m\e[32mLSS SSH server public key added to\e[0m:" ~/.ssh/known_hosts
 else
-	echo -e " * \e[1m\e[31mLSS SSH Server public key NOT added to: \e[0m" ~/.ssh/known_hosts
+	echo -e " * \e[1m\e[31mLSS SSH server public key NOT added to: \e[0m" ~/.ssh/known_hosts
 	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: when LSS is accessible exec \e[1mssh-keyscan -H -t ed25519 -p <LSS-PORT> <LSS-IP> >> ~/.ssh/known_hosts\e[0m"
 	echo
 	ce=1

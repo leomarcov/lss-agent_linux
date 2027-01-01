@@ -89,6 +89,8 @@ if [ -f "${conf_dir}/lss-agent.conf" ]; then
 	else
 		echo -e " * \e[1m\e[31mLSS SSH Server public key NOT added to: \e[0m" ~/.ssh/known_hosts
 		echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: when LSS is accessible exec \e[1mssh-keyscan -H -t ed25519 <LSS-IP> >> ~/.ssh/known_hosts\e[0m"
+		echo
+		ce=1
 	fi
 else
 	echo -e " * \e[1m\e[31mAGENT CONFIG FILE NOT FOUND!\e[0m"

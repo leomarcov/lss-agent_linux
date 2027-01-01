@@ -3,7 +3,6 @@ Host agent service to connect to [Labadmin Script Server](https://github.com/leo
 
 
 # Install
-  * Copy or clone proyect (preferred in `/opt` dir)
 ```bash
 # Clone project:
 git clone https://github.com/leomarcov/lss-agent_linux /opt/lss-agent

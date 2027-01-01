@@ -79,25 +79,25 @@ systemctl enable lss-agent.service
 # CONFIG FILES
 ce=0
 echo
-echo -e "\e[1mCreating config files: ${conf_dir}/\e[0m"
+echo -e "\e[1mCreating config: ${conf_dir}/\e[0m"
 if [ -f "${conf_dir}/lss-agent.conf" ]; then
 	echo -e " * \e[1m\e[32mConfig file found\e[0m: ${conf_dir}/lss-agent.conf"
-	source "${conf_dir}/lss-agent.conf"
-	ssh-keyscan -H -t ed25519 "$sshaddress" >> ~/.ssh/known_hosts
-	if [ $? -eq 0 ]; then
-		echo -e " * \e[1m\e[32mLSS SSH Server public key added to\e[0m:" ~/.ssh/known_hosts
-	else
-		echo -e " * \e[1m\e[31mLSS SSH Server public key NOT added to: \e[0m" ~/.ssh/known_hosts
-		echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: when LSS is accessible exec \e[1mssh-keyscan -H -t ed25519 <LSS-IP> >> ~/.ssh/known_hosts\e[0m"
-		echo
-		ce=1
-	fi
 else
 	echo -e " * \e[1m\e[31mAGENT CONFIG FILE NOT FOUND!\e[0m"
 	echo -e "   - Creating custom config file: \e[1m${conf_dir}/lss-agent.conf\e[0m"
 	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: Edit \e[1m${conf_dir}/lss-agent.conf\e[0m file to set agent configuration"
 	echo
 	cp "${install_dir}/templates/lss-agent.conf" "${install_dir}/conf"
+	ce=1
+fi
+
+[ "$ce" -eq 0 ] && { source "${conf_dir}/lss-agent.conf"; ssh-keyscan -H -t ed25519 "$sshaddress" >> ~/.ssh/known_hosts; } || false
+if [ $? -eq 0 ]; then
+	echo -e " * \e[1m\e[32mLSS SSH Server public key added to\e[0m:" ~/.ssh/known_hosts
+else
+	echo -e " * \e[1m\e[31mLSS SSH Server public key NOT added to: \e[0m" ~/.ssh/known_hosts
+	echo -e "   - \e[1m\e[33mIMPORTANT\e[0m: when LSS is accessible exec \e[1mssh-keyscan -H -t ed25519 <LSS-IP> >> ~/.ssh/known_hosts\e[0m"
+	echo
 	ce=1
 fi
 
